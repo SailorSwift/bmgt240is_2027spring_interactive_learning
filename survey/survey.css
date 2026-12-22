@@ -1,0 +1,51 @@
+/* BMGT 240IS surveys. MSU navy #162860 + gold #F3B324, Aptos. */
+:root {
+  --navy: #162860; --gold: #F3B324; --bg: #f3f5fa; --panel: #fff; --ink: #111a30;
+  --muted: #4a5570; --line: #d5dae7; --chip: #e7ebf4; --bad: #c8432f;
+  --ok-bg: #e6f4ea; --ok-ink: #1e5b2c; --bad-bg: #fbe9e6;
+  --font: Aptos, "Segoe UI", Arial, Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b1433; --panel: #14214d; --ink: #eef1f8; --muted: #a9b3cc; --line: #2a3a6e;
+          --chip: #1d2c5e; --ok-bg: #173b25; --ok-ink: #bfe8cb; --bad-bg: #4a1c16; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); }
+.wrap { max-width: 660px; margin: 0 auto; padding: 0 16px 60px; }
+header.brand { border-top: 6px solid var(--gold); background: var(--navy); color: #fff;
+  padding: 18px 20px; border-radius: 0 0 12px 12px; }
+header .course { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+header h1 { margin: 4px 0 6px; font-size: 24px; }
+header p { margin: 0; font-size: 15px; opacity: .92; }
+h2.part { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 26px 2px 0; }
+fieldset.card, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px; margin: 14px 0 0; min-width: 0; }
+legend.q, .q { font-weight: 650; padding: 0; margin: 0 0 8px; float: left; width: 100%; }
+.q .num { color: var(--muted); font-weight: 700; margin-right: 6px; }
+.hint { clear: both; color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+.opts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; }
+.opts.list { flex-direction: column; }
+.opts label { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 12px; cursor: pointer; background: var(--panel); }
+.opts.pills label { border-radius: 999px; }
+.opts label:has(input:checked) { background: var(--chip); border-color: var(--navy); }
+.opts input { accent-color: var(--navy); margin-top: 4px; }
+input[type=number], input[type=text], select, textarea { clear: both; display: block; width: 100%; font: inherit;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
+textarea { min-height: 90px; resize: vertical; }
+.other { margin-top: 8px; }
+:focus-visible, .opts label:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+.card.flag { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad-bg); }
+button.submit { font: inherit; font-weight: 700; background: var(--navy); color: #fff; border: 0;
+  border-radius: 10px; padding: 13px 22px; margin-top: 20px; cursor: pointer; width: 100%; }
+button.submit:disabled { opacity: .6; cursor: default; }
+.msg { margin-top: 14px; padding: 12px 14px; border-radius: 10px; display: none; }
+.msg.ok { display: block; background: var(--ok-bg); color: var(--ok-ink); }
+.msg.err { display: block; background: var(--bad-bg); color: var(--bad); }
+.note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+.links a { display: block; text-decoration: none; color: inherit; }
+.links a:hover .card { border-color: var(--navy); }
+.links .card h2 { margin: 0 0 4px; font-size: 18px; color: var(--navy); }
+@media (prefers-color-scheme: dark) { .links .card h2 { color: var(--gold); } }
+.links .card p { margin: 0; color: var(--muted); }
